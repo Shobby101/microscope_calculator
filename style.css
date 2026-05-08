@@ -1,0 +1,4 @@
+body { font-family: Arial; margin: 2em; }
+input, select, button { margin: 0.5em 0; }
+.result { background: #eef; padding: 1em; border-radius: 5px; }
+pre { white-space: pre-wrap; }

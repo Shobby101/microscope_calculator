@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculation History</title>
+    <style>
+        body { font-family: Arial; margin: 2em; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Calculation History</h1>
+    <table>
+        <tr>
+            <th>ID</th><th>Username</th><th>Measured (mm)</th><th>Real size</th><th>Unit</th><th>Timestamp</th><th>Action</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record[0] }}</td>
+            <td>{{ record[1] }}</td>
+            <td>{{ record[2] }}</td>
+            <td>{{ record[3] }}</td>
+            <td>{{ record[4] }}</td>
+            <td>{{ record[5] }}</td>
+            <td><a href="{{ url_for('delete', calc_id=record[0]) }}" onclick="return confirm('Delete this record?')">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p><a href="/">Back to calculator</a></p>
+</body>
+</html>
